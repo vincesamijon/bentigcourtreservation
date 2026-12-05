@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reservations | Bentig CourtReserve</title><link rel="stylesheet" href="../style.css"></head>
+<body class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"><a class="brand brand-light" href="../index.html"><img class="brand-mark" src="../assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Administrator</small></span></a><nav class="admin-nav"><a href="dashboard.html"><span>⌂</span> Dashboard</a><a class="active" href="reservations.html"><span>▤</span> Reservations</a><a href="calendar.html"><span>□</span> Calendar</a><a href="settings.html"><span>⚙</span> Settings</a><a href="#" id="logoutLink"><span>↪</span> Logout</a></nav></aside>
+  <main class="admin-main">
+    <header class="admin-topbar"><div style="display:flex;align-items:center;gap:10px"><button class="menu-button" id="menuButton">☰</button><h1>Reservation Management</h1></div><div class="admin-user"><span id="adminName">Administrator</span></div></header>
+    <div class="admin-content">
+      <div id="adminNotice"></div>
+      <section class="data-card">
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="Search name or reference"><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Cancelled</option></select><input id="dateFilter" type="date"></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Requester</th><th>Contact</th><th>Schedule</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reservationRows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <div class="admin-modal-backdrop" id="reasonModal"><div class="admin-modal"><h2 id="modalTitle">Administrative Remarks</h2><p id="modalDescription" style="color:var(--muted);font-size:13px"></p><textarea id="reasonText" placeholder="Enter a reason"></textarea><div class="modal-actions"><button class="icon-button" id="cancelModal">Cancel</button><button class="btn btn-primary" id="confirmAction">Confirm</button></div></div></div>
+  <div class="admin-modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <article class="admin-modal details-modal">
+      <div class="details-heading"><div><p class="section-kicker">REQUEST DETAILS</p><h2 id="detailsTitle">Reservation Request</h2></div><button class="icon-button" id="closeDetails" type="button" aria-label="Close details">Close</button></div>
+      <div id="detailsContent"></div>
+    </article>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="admin.js"></script>
+  <script src="reservations.js"></script>
+</body>
+</html>

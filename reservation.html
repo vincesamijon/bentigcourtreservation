@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserve the Court | Bentig CourtReserve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Covered Court</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="index.html#court">Court</a><a href="availability.html">Availability</a><a class="active" href="reservation.html">Reserve</a><a href="status.html">Track Request</a><a class="nav-admin" href="admin/login.html">Admin Login</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="eyebrow">RESERVATION REQUEST</p><h1>Reserve the Covered Court</h1><p>Complete the form below. Your request is subject to administrator approval.</p></div></section>
+    <section class="page-content"><div class="container">
+      <div id="configNotice"></div>
+      <form id="reservationForm" novalidate>
+        <div class="form-grid">
+          <div class="card form-card">
+            <h2>Requester Information</h2>
+            <div class="field-grid">
+              <div class="field"><label for="fullName">Full Name *</label><input id="fullName" name="fullName" autocomplete="name" required><small class="field-error"></small></div>
+              <div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" autocomplete="email" required><small class="field-error"></small></div>
+              <div class="field"><label for="contactNumber">Contact Number *</label><input id="contactNumber" name="contactNumber" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required><small class="field-error"></small></div>
+              <div class="field"><label for="address">Purok / Complete Address *</label><input id="address" name="address" autocomplete="street-address" required><small class="field-error"></small></div>
+              <div class="field field-full"><label for="activityType">Activity Type *</label><select id="activityType" name="activityType" required><option value="">Select an activity</option><option>Basketball</option><option>Volleyball</option><option>Badminton</option><option>Sports Tournament</option><option>Birthday Celebration</option><option>Barangay Meeting</option><option>Other Activities</option></select><small class="field-error"></small></div>
+              <div class="field"><label for="reservationDate">Reservation Date *</label><input id="reservationDate" name="reservationDate" type="date" required><small class="field-error"></small></div>
+              <div class="field"><label for="participants">Number of Participants *</label><input id="participants" name="participants" type="number" min="1" required><small class="field-error"></small></div>
+              <div class="field field-full"><div id="dateAvailability" class="date-availability" aria-live="polite">Choose a reservation date to see available and reserved times.</div></div>
+              <div class="field"><label for="startTime">Start Time *</label><input id="startTime" name="startTime" type="time" required><small class="field-error"></small></div>
+              <div class="field"><label for="endTime">End Time *</label><input id="endTime" name="endTime" type="time" required><small class="field-error"></small></div>
+              <div class="field field-full"><label for="purpose">Purpose / Description *</label><textarea id="purpose" name="purpose" required></textarea><small class="field-error"></small></div>
+              <div class="field field-full"><label for="additionalNotes">Additional Notes (optional)</label><textarea id="additionalNotes" name="additionalNotes"></textarea></div>
+            </div>
+          </div>
+          <aside class="card summary-card">
+            <h3>Reservation Summary</h3>
+            <div class="summary-row"><span>Activity</span><strong id="summaryActivity">—</strong></div>
+            <div class="summary-row"><span>Date</span><strong id="summaryDate">—</strong></div>
+            <div class="summary-row"><span>Time</span><strong id="summaryTime">—</strong></div>
+            <div class="summary-row"><span>Status</span><strong>Pending</strong></div>
+            <div id="formNotice"></div>
+            <button class="btn btn-primary btn-full" id="submitReservation" type="submit">Submit Request</button>
+          </aside>
+        </div>
+      </form>
+    </div></section>
+  </main>
+  <div class="admin-modal-backdrop" id="reservationConfirmModal">
+    <div class="admin-modal">
+      <h2>Confirm Reservation Request</h2>
+      <p id="reservationConfirmText" style="color:var(--muted);font-size:13px"></p>
+      <div class="modal-actions">
+        <button class="icon-button" id="cancelReservationConfirm" type="button">Cancel</button>
+        <button class="btn btn-primary" id="confirmReservationSubmit" type="button">Submit Request</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> Barangay Bentig</span><a href="availability.html">Check Availability</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservation.js"></script>
+</body>
+</html>

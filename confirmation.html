@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request Submitted | Bentig CourtReserve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="navbar container"><a class="brand" href="index.html"><img class="brand-mark" src="assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Covered Court</small></span></a></nav></header>
+  <main class="page-content"><div class="container">
+    <article class="card confirmation-card">
+      <div class="confirmation-icon">✓</div>
+      <h1>Reservation Request Submitted</h1>
+      <p>Your request has been received and is awaiting administrator approval.</p>
+      <div class="reference-box"><span>Save this reference to check your request status</span><strong id="referenceNumber">—</strong><button class="copy-reference" id="copyReference" type="button">Copy Reference</button><small id="copyNotice" aria-live="polite"></small></div>
+      <div class="confirmation-details">
+        <div><span>Requester</span><strong id="confirmName">—</strong></div>
+        <div><span>Activity</span><strong id="confirmActivity">—</strong></div>
+        <div><span>Date</span><strong id="confirmDate">—</strong></div>
+        <div><span>Time</span><strong id="confirmTime">—</strong></div>
+      </div>
+      <p class="notice notice-info">Keep your reference number private. Enter it on the Track Request page whenever you want to check its status.</p>
+      <a class="btn btn-primary" id="lookupStatusLink" href="status.html">Check Request Status</a>
+      <a class="btn btn-primary" href="index.html">Return Home</a>
+    </article>
+  </div></main>
+  <footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> Barangay Bentig</span></div></footer>
+  <script src="script.js"></script>
+  <script>
+    const data = JSON.parse(sessionStorage.getItem('bentigReservationConfirmation') || '{}');
+    const reference = data.referenceNumber || '';
+    document.getElementById('referenceNumber').textContent = reference || 'Not available';
+    document.getElementById('lookupStatusLink').href = `status.html?ref=${encodeURIComponent(reference)}`;
+    document.getElementById('confirmName').textContent = data.fullName || '—';
+    document.getElementById('confirmActivity').textContent = data.activityType || '—';
+    document.getElementById('confirmDate').textContent = data.reservationDate || '—';
+    document.getElementById('confirmTime').textContent = data.timeRange || '—';
+    document.getElementById('copyReference').addEventListener('click', async () => {
+      if (!reference) return;
+      try {
+        await navigator.clipboard.writeText(reference);
+        document.getElementById('copyNotice').textContent = 'Reference copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('referenceNumber'));
+        const selection = window.getSelection();
+        if (selection) {
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.getElementById('copyNotice').textContent = 'Reference selected. Press Ctrl+C to copy.';
+        } else {
+          document.getElementById('copyNotice').textContent = 'Select the reference above and copy it.';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

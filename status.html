@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Reservation | Bentig CourtReserve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Covered Court</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="index.html#court">Court</a><a href="availability.html">Availability</a><a href="reservation.html">Reserve</a><a class="active" href="status.html">Track Request</a><a class="nav-admin" href="admin/login.html">Admin Login</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="eyebrow">RESERVATION UPDATES</p><h1>Track Your Request</h1><p>Enter the reference number from your confirmation page.</p></div></section>
+    <section class="page-content"><div class="container status-page">
+      <div id="configNotice"></div>
+      <form class="card status-lookup-card" id="statusLookupForm">
+        <h2>Check Reservation Status</h2>
+        <p>Keep your reference number private. It is used to retrieve your request status.</p>
+        <div class="field-grid">
+          <div class="field field-full"><label for="referenceNumber">Reservation Reference *</label><input id="referenceNumber" name="referenceNumber" autocomplete="off" required placeholder="Example: BB20261212-0123456789ABCDEF0123456789ABCDEF"></div>
+        </div>
+        <div id="statusNotice" aria-live="polite"></div>
+        <button class="btn btn-primary" id="checkStatusButton" type="submit">Check Status</button>
+      </form>
+      <section class="card status-result-card" id="statusResult" hidden aria-live="polite">
+        <p class="section-kicker">REQUEST STATUS</p>
+        <h2 id="statusTitle">Reservation Status</h2>
+        <div class="status-result-grid">
+          <div><span>Reference</span><strong id="resultReference"></strong></div>
+          <div><span>Requester</span><strong id="resultRequester"></strong></div>
+          <div><span>Status</span><strong id="resultStatus"></strong></div>
+          <div><span>Activity</span><strong id="resultActivity"></strong></div>
+          <div><span>Date</span><strong id="resultDate"></strong></div>
+          <div><span>Time</span><strong id="resultTime"></strong></div>
+        </div>
+        <p id="statusExplanation" class="notice notice-info"></p>
+      </section>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> Barangay Bentig</span><a href="reservation.html">Make a Reservation</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

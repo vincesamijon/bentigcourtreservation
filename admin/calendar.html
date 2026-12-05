@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendar | Bentig CourtReserve</title><link rel="stylesheet" href="../style.css"></head>
+<body class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"><a class="brand brand-light" href="../index.html"><img class="brand-mark" src="../assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Administrator</small></span></a><nav class="admin-nav"><a href="dashboard.html"><span>⌂</span> Dashboard</a><a href="reservations.html"><span>▤</span> Reservations</a><a class="active" href="calendar.html"><span>□</span> Calendar</a><a href="settings.html"><span>⚙</span> Settings</a><a href="#" id="logoutLink"><span>↪</span> Logout</a></nav></aside>
+  <main class="admin-main"><header class="admin-topbar"><div style="display:flex;align-items:center;gap:10px"><button class="menu-button" id="menuButton">☰</button><h1>Reservation Calendar</h1></div></header><div class="admin-content"><div class="calendar-admin-grid"><div class="card calendar-card"><div class="calendar-toolbar"><button id="prevMonth">←</button><h2 id="calendarTitle"></h2><button id="nextMonth">→</button></div><div class="calendar-weekdays"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div><div class="calendar-grid" id="calendarGrid"></div></div><aside class="data-card"><h2>Selected Schedule</h2><div id="adminSchedule">Select a date.</div></aside></div></div></main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase.js"></script><script src="admin.js"></script><script src="calendar.js"></script>
+</body>
+</html>

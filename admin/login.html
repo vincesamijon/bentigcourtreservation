@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrator Login | Bentig CourtReserve</title><link rel="stylesheet" href="../style.css"></head>
+<body style="background:var(--ivory)">
+  <main style="min-height:100vh;display:grid;place-items:center;padding:20px">
+    <article class="card" style="width:min(430px,100%);padding:34px">
+      <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Covered Court</small></span></a>
+      <h1 style="font-family:'Playfair Display',serif;margin:28px 0 6px">Administrator Login</h1>
+      <p style="color:var(--muted);font-size:13px">Authorized personnel only.</p>
+      <div id="loginNotice"></div>
+      <form id="loginForm" style="display:grid;gap:14px">
+        <div class="field"><label for="email">Email Address</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><div style="position:relative"><input id="password" type="password" autocomplete="current-password" required><button id="togglePassword" type="button" style="position:absolute;right:8px;top:8px;border:0;background:none;color:var(--green-800)">Show</button></div></div>
+        <button class="btn btn-primary btn-full" type="submit">Sign In</button>
+        <button id="forgotPassword" type="button" style="border:0;background:none;color:var(--green-800);font-weight:800">Forgot password?</button>
+      </form>
+    </article>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

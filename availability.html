@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Availability | Bentig CourtReserve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/images/bentiglogo.webp" alt="Barangay Bentig official seal"><span><strong>BARANGAY BENTIG</strong><small>Covered Court</small></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="index.html#court">Court</a><a class="active" href="availability.html">Availability</a><a href="reservation.html">Reserve</a><a href="status.html">Track Request</a><a class="nav-admin" href="admin/login.html">Admin Login</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero"><div class="container"><p class="eyebrow">PUBLIC SCHEDULE</p><h1>Check Availability</h1><p>View the court schedule and choose an open time.</p></div></section>
+    <section class="page-content"><div class="container">
+      <div id="configNotice"></div>
+      <div class="availability-layout">
+        <div class="card calendar-card">
+          <div class="calendar-toolbar"><button id="prevMonth" type="button" aria-label="Previous month">←</button><h2 id="calendarTitle"></h2><button id="nextMonth" type="button" aria-label="Next month">→</button></div>
+          <div class="calendar-weekdays"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <aside class="card" style="padding:24px">
+          <h3>Schedule Status</h3>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot available"></span>Available</div>
+            <div class="legend-item"><span class="legend-dot pending"></span>Pending hold</div>
+            <div class="legend-item"><span class="legend-dot reserved"></span>Approved reservation</div>
+            <div class="legend-item"><span class="legend-dot unavailable"></span>Unavailable</div>
+          </div>
+          <div class="schedule-list" id="scheduleList"><p class="muted">Select a date to view time ranges.</p></div>
+        </aside>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> Barangay Bentig</span><a href="reservation.html">Reserve the Court</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/availability.js"></script>
+</body>
+</html>
